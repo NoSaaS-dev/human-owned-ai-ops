@@ -14,17 +14,21 @@ Because commercial feedback is delayed, noisy, and expensive to reverse, busines
 
 ![Routine work goes to the role owner. Material and critical decisions require a card, independent review and a human decision.](../assets/diagrams/business-decisions.svg)
 
-Apply the [decision rules](decisions/README.md) to the entire commitment, including all roles. Routine work stays within $500 and 8 hours, with no pricing or SLA change. The role owner logs it without a controller session. For Material or Critical decisions, the driver commits a six-field card. Required controllers review the same SHA independently.
+Use the [decision rules](decisions/README.md) to select the highest tier triggered by the full commitment across all roles. Check Critical triggers first, including hiring and a projected reserve below $165,000.
+
+In the Northstar Relay example, Routine work requires **all four conditions** — at most $500 in direct cash, at most 8 total hours, no external offer or pricing pilot or change to an SLA or contract, and a projected cash reserve of at least $165,000. The role owner executes and logs Routine work without a controller session.
+
+For Material or Critical decisions, the driver commits a six-field card. Required controllers review the same SHA in separate fresh sessions. Apply **VETO > CHALLENGE > PASS** across all verdicts.
 
 | Verdict | Next step |
 |---|---|
-| PASS | Send the proposal to the owner for a decision. |
-| CHALLENGE | Consolidate feedback into at most one revision, then escalate unresolved issues to the owner. |
-| VETO | Escalate immediately. A veto overrides a pass. |
+| PASS | Send the proposal to the owner only if no controller issued CHALLENGE or VETO. |
+| CHALLENGE | Unless a controller issued VETO, address all challenges in at most one consolidated revision, then send the proposal to the owner for a decision. |
+| VETO | Stop immediately and escalate to the owner. Only the owner may override a veto, with written risk acceptance in `Human Decision`. |
 
-Execute only after approval. Set 30- and 90-day reviews for Critical decisions. Use actual results to update the snapshot or charter, or supersede the decision.
+For Material and Critical decisions, obtain explicit owner approval and schedule the outcome review before execution. Critical decisions require both controllers, written risk acceptance and reviews at 30 and 90 days. Use actual results to update the snapshot or charter, or supersede the decision.
 
-**Routine-tier restraint example**: Not every operational action needs multiple sessions. When Hannah spends `3.0 hours` and `$0` cash refreshing screenshots in an existing migration guide, that falls cleanly inside `Routine` (`<= $500.00` and `<= 8.0 hours`, zero pricing/SLA change): she ships the update directly and logs one line in `relations-director/STATE.md` with zero controller sessions.
+**Routine example** — Hannah spends 3 hours and $0 refreshing screenshots in an existing migration guide. The reserve stays above $165,000 and no offer, pricing, SLA or contract terms change. She ships the update and logs it in `relations-director/STATE.md` without a controller session.
 
 ---
 
