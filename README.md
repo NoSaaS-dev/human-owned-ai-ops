@@ -39,48 +39,9 @@ Both environments share **one human-owned foundation**: version-controlled Markd
 
 ## Architecture Overview
 
-```mermaid
-flowchart TB
-    Owner([Human Owner / Founder])
+![The owner decides on business proposals and releases. Cockpit provides a read-only view. Both workflows share Git records.](assets/diagrams/architecture.svg)
 
-    subgraph Cockpit["Human Control Layer — Cockpit (cockpit/)"]
-        C1[TODAY View<br/>Priorities, Pending Decisions,<br/>Calendar, Blockers, Finance]
-        C2[ENGINEERING View<br/>Tasks, Stations, PRs,<br/>CI/Review, Readiness, AI Costs]
-    end
-
-    subgraph Foundation["Shared Operational Knowledge (Git & Markdown)"]
-        A[AGENTS.md<br/>Global Rules & Limits]
-        I[INDEX.md<br/>Level 0 Router]
-        H[(Git History<br/>Audit Trail & Past Revisions)]
-    end
-
-    subgraph Dev["Software Factory (development/) — Code Has a Compiler"]
-        D1[Issue] --> D2[01 Triage]
-        D2 --> D3[02 Developer]
-        D3 --> D4[03 Independent Reviewer]
-        D3 --> D5[CI Verification]
-        D4 --> D6[04 Deterministic Watchdog]
-        D5 --> D6
-        D6 --> D7[Preview Acceptance]
-        D7 --> D8([Human Production Release])
-    end
-
-    subgraph Biz["Business Operations (business/) — No Compiler"]
-        B1[Business Question] --> B2[Driver Session<br/>Strategist / Production / Relations]
-        B2 --> B3[6-Field Decision Card]
-        B3 --> B4[Fresh Controller Session<br/>Finance Auditor / Devil's Advocate]
-        B4 -->|PASS / CHALLENGE / VETO| B5([Human Owner Decision])
-        B5 --> B6[Delayed Outcome Review]
-        B6 -->|Evidence Patch| Foundation
-    end
-
-    Owner <-->|Read-only visibility &<br/>explicit authorization| Cockpit
-    Cockpit -.->|Deep links to source records| Dev
-    Cockpit -.->|Deep links to source records| Biz
-    Cockpit -.->|Reads committed state| Foundation
-    Foundation --> Dev
-    Foundation --> Biz
-```
+[Business operations](business/README.md) cover proposals, independent review and outcome checks. The [Software Factory](development/README.md) runs review and CI in parallel before Watchdog checks preview readiness.
 
 ### Human Control Layer (Cockpit)
 
@@ -97,15 +58,13 @@ As automated development pipelines and on-demand business roles scale across mul
 
 Instead of dumping an entire company wiki into every prompt or relying on fuzzy vector search over stale chunks, agents navigate a three-level filesystem hierarchy defined in [AGENTS.md](AGENTS.md) and [INDEX.md](INDEX.md):
 
-```mermaid
-flowchart TD
-    L0["Level 0: Essential Context<br/>AGENTS.md + INDEX.md<br/>SNAPSHOT.md (<=120 lines)<br/>OBJECTIVES.md<br/>Role CHARTER.md + STATE.md (<=80 lines)"]
-    L1["Level 1: Domain Navigation<br/>Local domain README.md<br/>Nested indexes & baselines"]
-    L2["Level 2: Task-Specific Knowledge<br/>Target Decision Card or Contract<br/>Referenced briefs<br/>On-demand git log / git show"]
+![Start with essential context. Follow the domain index and load evidence only if needed.](assets/diagrams/context-loading.svg)
 
-    L0 -->|Follow INDEX.md route| L1
-    L1 -->|Load only referenced artifacts| L2
-```
+| Level | What to read | When |
+|---|---|---|
+| 0 · Essentials | `AGENTS.md`, `INDEX.md`, `SNAPSHOT.md`, `OBJECTIVES.md` and the active role’s `CHARTER.md` and `STATE.md` | Start of a session |
+| 1 · Navigation | The domain README, local indexes and baselines | The task requires domain context |
+| 2 · Evidence | Referenced Decision Cards, contracts, briefs and relevant history via `git log` or `git show` | A specific question remains open |
 
 - **Hard operational file caps**: `SNAPSHOT.md` is capped at **120 lines**; each role's `STATE.md` is capped at **80 lines**; routine session closeouts target **15 changed lines or fewer**. These are editorial discipline limits — keeping working state human-scannable and free of stale contradictions — rather than raw token budgets.
 - **Explicit stopping rules**: Agents stop loading files as soon as sufficiency is met, and ask the human owner when an external fact is missing rather than guessing.

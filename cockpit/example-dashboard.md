@@ -9,13 +9,9 @@
 
 Cockpit filters background activity so the founder only acts on human gates and exceptions:
 
-```mermaid
-flowchart TD
-    Signals[27 Active Signals Across<br/>Git + GitHub + OpenHands + Calendar] --> Filter{Cockpit Exception<br/>& Gate Filter}
-    Filter -->|22 healthy routine items| Quiet[Collapsed Telemetry<br/>Green Stations & On-Track Tasks]
-    Filter -->|2 human gates| Gates[Action Required Now<br/>1 Challenged Critical Decision DEC-2026-005<br/>1 Preview Ready for Release PR #184]
-    Filter -->|3 operational alerts| Alerts[Exceptions & Watchlist<br/>1 Retry-Capped PR #187<br/>1 Client DNS Stall Kestrel Health<br/>1 DEC-2026-003 Handover Cap Watch]
-```
+![Of 27 signals, two need a human decision, three are alerts and 22 are healthy.](../assets/diagrams/today.svg)
+
+The two decisions concern DEC-2026-005 and PR #184. The three alerts cover PR #187, the Kestrel Health DNS delay and the DEC-2026-003 handover limit.
 
 ---
 
@@ -80,16 +76,9 @@ flowchart TD
 
 ### Pipeline Flow Snapshot
 
-```mermaid
-flowchart TD
-    T["01 Triage (factory-triage)<br/>1 issue in triage (#191)"] --> D["02 Developer (factory-developer)<br/>1 active draft PR (#189 for #188)"]
-    D --> R["03 Reviewer (factory-reviewer)<br/>2 non-draft PRs evaluated"]
-    D --> CI["CI Suite<br/>lint + unit + integration + migration"]
-    R --> W["04 Watchdog (No-LLM Python)<br/>1 preview-ready (#184) / 1 needs-human (#187)"]
-    CI --> W
-    W --> P["Staging Preview<br/>PR #184 verified at a94f21c"]
-    P --> Rel(["Human Release Gate<br/>v1.8.0 awaiting tag on 2026-10-16"])
-```
+![Separate items in the queue. PR 184 awaits human release. PR 187 reached the retry cap.](../assets/diagrams/engineering.svg)
+
+Each row describes separate work at the same point in time. PR #184 has a verified preview at `a94f21c`. The human release of `v1.8.0` is pending.
 
 ### Active Development Tasks
 

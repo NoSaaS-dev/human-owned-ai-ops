@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 600 315" role="img" aria-labelledby="title desc">
+<title id="title">Today   /   14 Oct 2026</title><desc id="desc">Of 27 signals, two need a human decision, three are alerts and 22 are healthy.</desc>
+<rect x="0" y="0" width="600" height="315" fill="#141619" stroke="#141619"/>
+<rect x="22" y="22" width="4" height="12" fill="#ff9869" stroke="#ff9869"/>
+<rect x="30" y="18" width="4" height="16" fill="#ff9869" stroke="#ff9869"/>
+<rect x="38" y="14" width="4" height="20" fill="#ff9869" stroke="#ff9869"/>
+<text x="57" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#f7f4ec">NoSaaS</text>
+<text x="578" y="34" font-family="Consolas, monospace" font-weight="400" font-size="16" text-anchor="end" fill="#c3c8c9">06   /   TODAY   /   14 OCT 2026</text>
+<path d="M22 50H578" fill="none" stroke="#63696b" stroke-width="1"/>
+<text x="22" y="94" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" text-anchor="start" fill="#f7f4ec">27 signals</text>
+<text x="578" y="94" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" text-anchor="end" fill="#ff9869">5 in focus</text>
+<rect x="22" y="113" width="40" height="16" fill="#ff9869" stroke="#ff9869"/>
+<rect x="70" y="113" width="60" height="16" fill="#f7f4ec" stroke="#f7f4ec"/>
+<rect x="138" y="113" width="440" height="16" fill="#63696b" stroke="#63696b"/>
+<text x="22" y="171" font-family="Consolas, monospace" font-weight="700" font-size="24" text-anchor="start" fill="#ff9869">02</text>
+<text x="78" y="171" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#ff9869">Owner decisions</text>
+<text x="578" y="171" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="end" fill="#c3c8c9">DEC-2026-005, PR #184</text>
+<text x="22" y="222" font-family="Consolas, monospace" font-weight="700" font-size="24" text-anchor="start" fill="#f7f4ec">03</text>
+<text x="78" y="222" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#f7f4ec">Alerts</text>
+<text x="578" y="222" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="end" fill="#c3c8c9">PR #187, DNS, handover cap</text>
+<text x="22" y="273" font-family="Consolas, monospace" font-weight="700" font-size="24" text-anchor="start" fill="#c3c8c9">22</text>
+<text x="78" y="273" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="start" fill="#c3c8c9">Routine</text>
+<text x="578" y="273" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="end" fill="#c3c8c9">Healthy items stay collapsed</text>
+</svg>

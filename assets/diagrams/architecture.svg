@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="916" viewBox="0 0 600 458" role="img" aria-labelledby="title desc">
+<title id="title">Human-owned AI operations</title><desc id="desc">Cockpit shows exceptions to the owner. The owner makes business decisions and authorizes releases. Both workflows share records in Git.</desc>
+<rect x="0" y="0" width="600" height="458" fill="#141619" stroke="#141619"/>
+<rect x="22" y="22" width="4" height="12" fill="#ff9869" stroke="#ff9869"/>
+<rect x="30" y="18" width="4" height="16" fill="#ff9869" stroke="#ff9869"/>
+<rect x="38" y="14" width="4" height="20" fill="#ff9869" stroke="#ff9869"/>
+<text x="57" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#f7f4ec">NoSaaS</text>
+<text x="578" y="34" font-family="Consolas, monospace" font-weight="400" font-size="16" text-anchor="end" fill="#c3c8c9">01   /   HUMAN-OWNED AI OPERATIONS</text>
+<path d="M22 50H578" fill="none" stroke="#63696b" stroke-width="1"/>
+<rect x="22" y="72" width="258" height="86" fill="#ff9869" stroke="#ff9869"/>
+<rect x="358" y="72" width="220" height="86" fill="#202429" stroke="#63696b"/>
+<text x="151" y="107" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#141619">Human owner</text>
+<text x="151" y="136" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="21" text-anchor="middle" fill="#141619">Final authority</text>
+<text x="468" y="107" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26" text-anchor="middle" fill="#f7f4ec">Cockpit</text>
+<text x="468" y="136" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Read-only view</text>
+<path d="M358 115 L280 115" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M280 115 l10 -6 l0 12Z" fill="#c3c8c9"/>
+<path d="M151 158 V180 H446" fill="none" stroke="#ff9869" stroke-width="2"/>
+<path d="M151 180 L151 218" fill="none" stroke="#ff9869" stroke-width="2"/>
+<path d="M151 218 l6 -10 l-12 0Z" fill="#ff9869"/>
+<path d="M446 180 L446 218" fill="none" stroke="#ff9869" stroke-width="2"/>
+<path d="M446 218 l6 -10 l-12 0Z" fill="#ff9869"/>
+<rect x="22" y="218" width="264" height="108" fill="#202429" stroke="#63696b"/>
+<text x="154" y="251" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#f7f4ec">Business</text>
+<text x="154" y="281" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Review proposals</text>
+<text x="154" y="307" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Owner decision</text>
+<path d="M154 326 L154 370" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M154 370 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<path d="M154 326 l-6 10 l12 0Z" fill="#c3c8c9"/>
+<rect x="314" y="218" width="264" height="108" fill="#202429" stroke="#63696b"/>
+<text x="446" y="251" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="24" text-anchor="middle" fill="#f7f4ec">Software Factory</text>
+<text x="446" y="281" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Review code and CI</text>
+<text x="446" y="307" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Human release gate</text>
+<path d="M446 326 L446 370" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M446 370 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<path d="M446 326 l-6 10 l12 0Z" fill="#c3c8c9"/>
+<rect x="22" y="370" width="556" height="66" fill="#202429" stroke="#63696b"/>
+<text x="300" y="397" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#f7f4ec">Shared memory</text>
+<text x="300" y="423" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Git history, Markdown records and evidence</text>
+</svg>

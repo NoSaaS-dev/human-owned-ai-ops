@@ -12,13 +12,9 @@ In Human-Owned AI Operations, organizational memory improves through **observed 
 
 Operational rules evolve through a four-step cycle anchored on committed artifacts:
 
-```mermaid
-flowchart TD
-    A[1. Execute Work<br/>Decision Card or PR] --> B[2. Observe Outcome<br/>Scheduled Review or Post-Mortem]
-    B --> C[3. Isolate Root Cause<br/>Missing Check or Weak Boundary]
-    C --> D[4. Human-Approved Patch<br/>Small Git Commit to Charter or Contract]
-    D --> A
-```
+![Carry out work, check results and trace the cause. A person approves a small rule change before the next cycle.](assets/diagrams/improvement-loop.svg)
+
+Commit the approved change to a charter or contract and check its effect in the next cycle.
 
 1. **Execute under current rules**: Roles draft Decision Cards (`business/`) or stations deliver pull requests (`development/`) using the committed charters and contracts.
 2. **Measure delayed outcomes**: Every approved Decision Card carries an **Outcome Review Date** (typically 30–90 days out). Engineering incidents and escaped regressions trigger post-mortems against `development/CONTRACT.md`.
