@@ -1,0 +1,26 @@
+# Operating system and editor artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local secrets and environment files (never commit credentials to an operations repo)
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*secret*
+!SECURITY.md
+
+# Local scratchpads, exports, and temporary agent artifacts
+.agent_tmp/
+tmp/
+scratch/
+*.tmp
+*.bak
+*.zip
+*.tar.gz
