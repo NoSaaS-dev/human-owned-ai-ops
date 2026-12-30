@@ -8,24 +8,17 @@
 
 ## End-to-End Delivery Pipeline
 
-```mermaid
-flowchart TD
-    Issue([GitHub Issue]) --> Triage["01 Triage<br/>Validate AC & Scope"]
-    Triage -->|needs-clarification| HumanQ([Human Clarifies Issue])
-    HumanQ --> Triage
-    Triage -->|Trusted maintainer confirms<br/>ready-for-dev| Dev["02 Developer<br/>Isolated Branch, Tests & PR"]
+![Maintainer approval precedes development. Review and CI check the same head in parallel. Watchdog allows preview, a bounded retry or human escalation.](../assets/diagrams/software-factory.svg)
 
-    Dev -->|PR Ready at SHA X| Rev["03 Independent Reviewer<br/>Fresh Container & Distinct Identity"]
-    Dev -->|PR Ready at SHA X| CI["CI Verification<br/>Per-Suite Non-Zero Tests"]
+Return unclear issues to triage after human clarification. A trusted maintainer confirms `ready-for-dev`. The developer works on an isolated branch. Independent review and CI run in parallel against the same head. Each required suite must run tests.
 
-    Rev -->|Review on SHA X| WD["04 Deterministic Watchdog<br/>No-LLM State Machine"]
-    CI -->|Manifest & Status on SHA X| WD
+| Watchdog outcome | Condition |
+|---|---|
+| Retry | Eligible CI failure or requested changes, with fewer than two retries used. Never spend retries on `blocked` or `behind`. |
+| Escalate | Retry limit, timeout, conflict or policy block. Flag the PR for human review. |
+| Preview | All six invariants pass for the current candidate. A human checks the preview and rollback plan before production release. |
 
-    WD -->|Fail on SHA X &<br/>Retries < 2| Dev
-    WD -->|Retries >= 2, Timeout,<br/>Conflict, or Policy Block| Esc([Escalate: needs-human])
-    WD -->|All 6 Invariants Pass<br/>on Current SHA X| Prev["Preview Environment<br/>Human Product Acceptance"]
-    Prev --> Rel([Human Production Release<br/>& Rollback Readiness])
-```
+See the [Watchdog specification](stations/04-watchdog.md) for pending checks, stale results and exact precedence.
 
 Note that **03 Independent Reviewer** and **CI Verification** run **concurrently** against the pull request's current `head.sha`. Neither waits for the other to start, and **04 Watchdog** promotes the change to Preview only when *both* report verified success on the exact same current revision.
 

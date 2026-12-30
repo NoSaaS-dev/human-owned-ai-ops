@@ -19,44 +19,9 @@ Checking five browser tabs every morning wastes founder attention; letting AI ag
 
 ## System Relationships
 
-```mermaid
-flowchart TB
-    Human([Human Owner])
+![Cockpit links daily and engineering exceptions to their source records. The owner authorizes actions at the source.](../assets/diagrams/cockpit.svg)
 
-    subgraph Cockpit["Cockpit — Lightweight Aggregation & Control Layer"]
-        Today[TODAY View<br/>Executive & Operational Triage]
-        Eng[ENGINEERING View<br/>Pipeline Readiness & AI Spend]
-        Gate{Explicit Human<br/>Authorization Gate}
-    end
-
-    subgraph Knowledge["Shared Operational Knowledge (Git + Markdown)"]
-        Snap[company/SNAPSHOT.md & OBJECTIVES.md]
-        Dec[decisions/*.md & Outcome Dates]
-        Roles[roles/*/STATE.md]
-        Fin[finance/README.md Baselines]
-    end
-
-    subgraph Factory["Software Factory (development/)"]
-        GH[GitHub Issues, PRs, CI & Previews]
-        OH[OpenHands Stations, Runs & Cost Telemetry]
-    end
-
-    subgraph External["External Operational Signals"]
-        Cal[Calendar Events<br/>iCal / CalDAV / API]
-        Acct[Accounting / Cash Summary<br/>Read-Only Export]
-    end
-
-    Knowledge -->|Read-only parse & deep links| Today
-    External -->|Read-only adapters| Today
-    Factory -->|Read-only status & cost metrics| Eng
-    Factory -->|Blocked items & release gates| Today
-
-    Human -->|Inspects exceptions| Today
-    Human -->|Inspects pipeline| Eng
-    Human -->|Approves decision or release| Gate
-    Gate -->|Writes signed commit / tag / merge<br/>to authoritative source| Knowledge
-    Gate -->|Triggers authorized release| GH
-```
+TODAY also flags blocked pull requests and pending release approvals. ENGINEERING shows delivery readiness and agent costs. Follow the link to the original record to verify the evidence before authorizing a decision or release.
 
 | Layer | Role in the Architecture | What Happens If Cockpit Is Offline |
 |---|---|---|

@@ -14,36 +14,9 @@ This single customer signal touches **both** sides of the architecture:
 1. **Business question (No Compiler — `2026-10-14` repo baseline)**: Should we pilot a fixed-price `$4,000` *Technical Webhook Evidence Readiness Assessment* (`DEC-2026-005`, `Critical` tier across 3 clients = `45.0h` aggregate)? On `2026-10-14`, both controllers issue `CHALLENGE` in separate fresh sessions and Strategist commits revised Draft v2 (`Challenged`, awaiting Elena's human decision).
 2. **Engineering task (Has a Compiler — `2026-10-19..20` post-baseline projection)**: Once Elena approves the pilot and `v1.8.0` (`PR #184`) ships on `2026-10-16`, Marcus opens `Issue #194` (`PR #195`) for deterministic S3/MinIO batch receipt archiving toward `v1.8.1`.
 
-```mermaid
-sequenceDiagram
-    actor Founder as Elena / Marcus (Humans)
-    participant Canvas as OpenHands Agent Canvas<br/>(Fresh Business Sessions)
-    participant OpsGit as Private Ops Repo<br/>(business/)
-    participant Auto as OpenHands Automations<br/>(Isolated Station Containers)
-    participant CodeGit as GitHub: relayform<br/>(Code + CI)
+![The October 14 decision is pending. Projected delivery requires approval and v1.8.0 first. The first review blocks release despite green CI.](../../assets/diagrams/relayform.svg)
 
-    Founder->>Canvas: 2026-10-14 Session 1 (Strategist): Draft DEC-2026-005 (Critical, 3 clients)
-    Canvas->>OpsGit: Commits Draft v1 on branch proposal/dec-2026-005
-    Founder->>Canvas: 2026-10-14 Session 2 (Finance Auditor) & Session 3 (Devil's Advocate)
-    Canvas->>OpsGit: Separate fresh audits -> CHALLENGE (15.0h+$50=$1,550 -> 60.66%, $0 Setup discount, non-CPA clause)
-    Canvas->>OpsGit: Strategist commits revised Draft v2 (Status on 2026-10-14: Challenged, awaiting Elena)
-
-    Note over Founder,CodeGit: Post-Baseline Projection (Week of 2026-10-19, after Elena approves & v1.8.0 ships)
-    Founder->>CodeGit: Marcus opens Issue #194 & confirms ready-for-dev after 01-triage check
-    Auto->>CodeGit: 02-developer (ns-dev-bot) pushes PR #195 (sha_1 = 4e81a20...1a11)
-    par Concurrent Verification on sha_1
-        Auto->>CodeGit: 03-reviewer (ns-review-bot, no untrusted test exec) -> REQUEST_CHANGES
-        CodeGit->>CodeGit: GitHub Actions CI passes 363 tests on merge-ref for sha_1
-    end
-    Auto->>Auto: 04-watchdog (No-LLM script) CAS lease -> retry 0->1 -> dispatches 02-developer
-    Auto->>CodeGit: 02-developer pushes idempotent key fix (sha_2 = 91b7c04...2b64)
-    par Concurrent Re-Verification on sha_2
-        Auto->>CodeGit: 03-reviewer verifies fix -> APPROVE (Reviewed-SHA: 91b7c04...2b64)
-        CodeGit->>CodeGit: GitHub Actions CI green on sha_2 (364 tests run)
-    end
-    Auto->>CodeGit: 04-watchdog re-fetches head/base -> promotes sha_2 to preview-ready
-    Founder->>CodeGit: Marcus verifies preview archive & tags release v1.8.1
-```
+In the projection, Watchdog dispatches one retry after the first review requests changes. Only the corrected head passes both checks. Watchdog checks the head and base again before marking the preview ready.
 
 ---
 

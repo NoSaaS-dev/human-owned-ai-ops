@@ -12,21 +12,17 @@ Because commercial feedback is delayed, noisy, and expensive to reverse, busines
 
 ## Operating Flow
 
-```mermaid
-flowchart TD
-    Q([Founder / Operator Question]) --> Tier{Aggregate Spend &<br/>All-Role Hours?}
-    Tier -->|Routine: <= $500 & <= 8.0h<br/>No pricing/SLA change| Fast["Role Owner Executes Directly<br/>Log in Role STATE.md (0 Controller Sessions)"]
-    Tier -->|Material or Critical| Driver["1. Driver Session<br/>Strategist / Production / Relations"]
-    Driver --> Card["2. Committed Six-Field Decision Card<br/>Facts vs Assumptions + Aggregate Caps"]
-    Card --> Ctrl["3. Separate Fresh Controller Session(s)<br/>Finance Auditor & Devil's Advocate on Same SHA"]
-    Ctrl -->|PASS| Human([4. Human Owner Decision])
-    Ctrl -->|CHALLENGE: Max 1 Consolidated Revision| DriverRev["Single Consolidated Revision"]
-    DriverRev --> Human
-    Ctrl -->|VETO: Overrides Any PASS<br/>Immediate Escalation| Human
-    Human -->|Approved + 30/90d Review Dates| Exec["5. Human-Authorized Execution"]
-    Exec --> Review["6. Delayed Outcome Review<br/>Actuals vs Assumptions"]
-    Review -->|Patch SNAPSHOT / CHARTER<br/>or Supersede Card| Git[(Committed Git Memory)]
-```
+![Routine work goes to the role owner. Material and critical decisions require a card, independent review and a human decision.](../assets/diagrams/business-decisions.svg)
+
+Apply the [decision rules](decisions/README.md) to the entire commitment, including all roles. Routine work stays within $500 and 8 hours, with no pricing or SLA change. The role owner logs it without a controller session. For Material or Critical decisions, the driver commits a six-field card. Required controllers review the same SHA independently.
+
+| Verdict | Next step |
+|---|---|
+| PASS | Send the proposal to the owner for a decision. |
+| CHALLENGE | Consolidate feedback into at most one revision, then escalate unresolved issues to the owner. |
+| VETO | Escalate immediately. A veto overrides a pass. |
+
+Execute only after approval. Set 30- and 90-day reviews for Critical decisions. Use actual results to update the snapshot or charter, or supersede the decision.
 
 **Routine-tier restraint example**: Not every operational action needs multiple sessions. When Hannah spends `3.0 hours` and `$0` cash refreshing screenshots in an existing migration guide, that falls cleanly inside `Routine` (`<= $500.00` and `<= 8.0 hours`, zero pricing/SLA change): she ships the update directly and logs one line in `relations-director/STATE.md` with zero controller sessions.
 

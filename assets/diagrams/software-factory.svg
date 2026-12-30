@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1088" viewBox="0 0 600 544" role="img" aria-labelledby="title desc">
+<title id="title">Software Factory</title><desc id="desc">Maintainer approval precedes development. Review and CI check the same head in parallel. Watchdog allows preview, a bounded retry or human escalation.</desc>
+<rect x="0" y="0" width="600" height="544" fill="#141619" stroke="#141619"/>
+<rect x="22" y="22" width="4" height="12" fill="#ff9869" stroke="#ff9869"/>
+<rect x="30" y="18" width="4" height="16" fill="#ff9869" stroke="#ff9869"/>
+<rect x="38" y="14" width="4" height="20" fill="#ff9869" stroke="#ff9869"/>
+<text x="57" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" text-anchor="start" fill="#f7f4ec">NoSaaS</text>
+<text x="578" y="34" font-family="Consolas, monospace" font-weight="400" font-size="16" text-anchor="end" fill="#c3c8c9">08   /   SOFTWARE FACTORY</text>
+<path d="M22 50H578" fill="none" stroke="#63696b" stroke-width="1"/>
+<rect x="22" y="70" width="556" height="78" fill="#202429" stroke="#63696b"/>
+<text x="300.0" y="101" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#f7f4ec">01   Triage</text>
+<text x="300.0" y="129" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">A trusted maintainer confirms readiness</text>
+<path d="M300 148 L300 176" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M300 176 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<rect x="22" y="176" width="556" height="78" fill="#202429" stroke="#63696b"/>
+<text x="300.0" y="207" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#f7f4ec">02   Developer</text>
+<text x="300.0" y="235" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Open a PR and pin its head SHA</text>
+<path d="M300 254v16M154 270H446" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M154 270 L154 288" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M154 288 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<path d="M446 270 L446 288" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M446 288 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<rect x="22" y="288" width="264" height="78" fill="#202429" stroke="#63696b"/>
+<text x="154.0" y="319" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#f7f4ec">03   Review</text>
+<text x="154.0" y="347" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Independent reviewer</text>
+<rect x="314" y="288" width="264" height="78" fill="#202429" stroke="#63696b"/>
+<text x="446.0" y="319" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#f7f4ec">CI</text>
+<text x="446.0" y="347" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="20" text-anchor="middle" fill="#c3c8c9">Required test suites</text>
+<path d="M154 366v16H446v-16" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M300 382 L300 400" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M300 400 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<rect x="22" y="400" width="556" height="56" fill="#202429" stroke="#63696b"/>
+<text x="300" y="436" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="23" text-anchor="middle" fill="#f7f4ec">04   Watchdog checks the current SHA</text>
+<path d="M112 456 L112 482" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M112 482 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<rect x="22" y="482" width="180" height="42" fill="#141619" stroke="#63696b"/>
+<text x="112" y="510" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#f7f4ec">Retry ≤ 2</text>
+<path d="M300 456 L300 482" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M300 482 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<rect x="210" y="482" width="180" height="42" fill="#141619" stroke="#63696b"/>
+<text x="300" y="510" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#f7f4ec">Escalate</text>
+<path d="M488 456 L488 482" fill="none" stroke="#c3c8c9" stroke-width="2"/>
+<path d="M488 482 l6 -10 l-12 0Z" fill="#c3c8c9"/>
+<rect x="398" y="482" width="180" height="42" fill="#141619" stroke="#63696b"/>
+<text x="488" y="510" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#f7f4ec">Preview</text>
+</svg>

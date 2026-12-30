@@ -63,27 +63,9 @@ To avoid confusion when adopting or troubleshooting this stack, keep these five 
 
 ## Two Operating Modes in OpenHands
 
-```mermaid
-flowchart TB
-    subgraph SelfHosted["Self-Hosted OpenHands Deployment"]
-        subgraph Interactive["Mode 1: On-Demand Business Sessions (Agent Canvas)"]
-            S1[Fresh Conversation 1<br/>Driver Role + Ops Repo]
-            S2[Fresh Conversation 2<br/>Controller Role + Ops Repo]
-        end
+![Separate business sessions use a private operations repository. Isolated engineering stations use a code repository. The human owner controls decisions and releases.](../../assets/diagrams/openhands.svg)
 
-        subgraph Automated["Mode 2: Automated Engineering Stations (Automations Service)"]
-            A1[01 Triage<br/>Conversation / Plugin Run]
-            A2[02 Developer<br/>Isolated Sandbox + Dev Bot PAT]
-            A3[03 Reviewer<br/>Isolated Sandbox + Review Bot PAT]
-            A4[04 Watchdog<br/>Deterministic Python Script, 0 LLM Tokens]
-        end
-    end
-
-    OpsRepo[(Private Operations Git Repo<br/>AGENTS.md + business/)] <--> Interactive
-    CodeRepo[(Product / Client GitHub Repo<br/>AGENTS.md + Code + CI)] <--> Automated
-    Human([Human Owner]) -->|Starts fresh session &<br/>approves Decision Cards| Interactive
-    Human -->|Reviews previews &<br/>cuts production releases| CodeRepo
-```
+The owner starts fresh Agent Canvas sessions for business decisions. Engineering automations use distinct developer and reviewer identities. The deterministic Watchdog checks results without an LLM. The owner reviews the preview before release.
 
 1. **On-Demand Business Management**: Do **not** schedule autonomous background cron jobs to make business strategy decisions. Open a fresh interactive OpenHands conversation against your private operational repository when a concrete question arises, tell the agent which role `CHARTER.md` to load, and close the session once the Decision Card or independent audit diff is committed on a branch.
 2. **Event- or Cron-Driven Software Delivery**: Configure OpenHands Automations against your code repositories using separated Agent Profiles (`agent-profiles.md`) and bounded station triggers (`automation-stations.md`).
