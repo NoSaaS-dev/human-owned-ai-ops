@@ -4,7 +4,7 @@
 
 A practical open-source starter for running AI-assisted **software development** and **business management** on plain Markdown and Git — without locking your company's memory into proprietary SaaS tools, opaque chat histories, or unaccountable multi-agent committees.
 
-Created by [Andrew Hanine](https://nosaas.dev) at [NoSaaS](https://nosaas.dev) · [MIT License](LICENSE) · v0.1
+Created by [Andrew Hanine](https://www.linkedin.com/in/andrii-ganin/) at [NoSaaS](https://nosaas.dev) · [MIT License](LICENSE) · v0.1
 
 - **Try it in 5 minutes**: **[QUICKSTART.md](QUICKSTART.md)** — Draft your first structured synthetic Decision Card in any AI chat or local Git agent without deploying custom infrastructure.
 - **Inspect a concrete failure & reset**: **[Pricing Pilot Decision Record (`DEC-2026-002`)](business/decisions/EXAMPLE-pricing-pilot.md)** — See how an offer that hit `44.4%` sales conversion failed its unit-economics floor (`44.89%` realized direct margin vs `60.0%` floor), triggered a `< 45%` escalation stop, and drove a `$4,500` scope reset (`DEC-2026-003`).
